@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFE 1 · EL · 12-V-Bordnetz K-27</title>
+<script src="https://bs1-et.github.io/BS1-Schaltseite/frei.js" data-standard="gesperrt"></script>
+<style>
+:root{--rot:#C62828;--akz:#5d4037;--dunkel:#222;--grau:#666;--hell:#f5f5f5;--gruen:#2e7d32;--blau:#1565c0;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--dunkel);background:#fafafa;line-height:1.45}
+header{display:flex;align-items:center;gap:18px;padding:14px 22px;background:#fff;border-bottom:3px solid var(--rot)}
+header img{height:58px}
+header .t small{color:var(--rot);font-weight:bold;font-size:.8rem;display:block}
+header h1{margin:2px 0 0;font-size:1.35rem}
+main{max-width:1080px;margin:0 auto;padding:18px}
+.intro{background:#fff;border-left:5px solid var(--akz);padding:12px 16px;margin-bottom:18px}
+.ki{background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:8px 12px;font-size:.85rem;margin:10px 0}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.layout-karte .board{grid-template-columns:repeat(4,1fr)}
+.layout-kanban .board{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.board,.layout-karte .board,.layout-kanban .board{grid-template-columns:1fr}}
+.st{background:#fff;border:2px solid #ddd;border-radius:14px;padding:16px 14px 30px;position:relative;min-height:170px}
+.layout-karte .st{border-radius:50% 50% 14px 14px / 30px 30px 14px 14px}
+.layout-pass .st{border-style:dashed}
+.layout-mappe .st{border-radius:4px 14px 14px 14px;border-top:10px solid var(--akz)}
+.layout-laborbuch .st{background:repeating-linear-gradient(#fff,#fff 23px,#e3f2fd 24px)}
+.st h2{margin:0 0 6px;font-size:1.05rem}
+.st .nr{position:absolute;top:-13px;left:14px;background:var(--akz);color:#fff;border-radius:50%;min-width:28px;height:28px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.st .tag{position:absolute;top:-11px;right:12px;background:#fff;border:1px solid var(--akz);color:var(--akz);border-radius:10px;font-size:.72rem;padding:1px 8px}
+.st.locked{opacity:.5;filter:grayscale(1)}
+.st.locked a,.st.locked button,.st.locked input{pointer-events:none}
+.st.locked::after{content:"🔒 gesperrt – erst den Test davor bestehen";position:absolute;bottom:8px;left:14px;font-size:.78rem;color:var(--grau)}
+.st.done{border-color:var(--gruen)}
+.st ul{margin:6px 0 0;padding-left:18px}
+.st a{color:var(--blau)}
+.badge{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:10px;background:var(--hell);margin-top:6px}
+.badge.ok{background:#e8f5e9;color:var(--gruen);font-weight:bold}
+.stempel{display:block;margin-top:8px;font-size:.85rem}
+button{background:var(--akz);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:.95rem;cursor:pointer;margin:2px 0}
+button.sek{background:#555}
+#quiz{display:none;background:#fff;border:2px solid var(--akz);border-radius:14px;padding:18px;margin-top:18px}
+.frage{border-bottom:1px solid #eee;padding:10px 0}
+.frage label{display:block;margin:3px 0;cursor:pointer}
+.fb{margin-top:6px;font-size:.9rem;padding:6px 10px;border-radius:6px;display:none}
+.fb.r{background:#e8f5e9;display:block}.fb.f{background:#ffebee;display:block}
+.koord{font-size:.75rem;color:var(--grau)}
+table.ausw,table.t{border-collapse:collapse;margin-top:10px}
+table.ausw td,table.ausw th,table.t td,table.t th{border:1px solid #ccc;padding:4px 10px;font-size:.9rem;text-align:left}
+input[type=text]{width:130px;padding:4px}
+.extra{background:#fff;border:1px solid #ddd;border-radius:14px;padding:14px 18px;margin-top:18px}
+footer{max-width:1080px;margin:20px auto;padding:8px 18px;border-top:1px solid #ccc;color:var(--grau);font-size:.75rem;display:flex;justify-content:space-between}
+body{overflow-wrap:anywhere}</style>
+</head>
+<body class="layout-mappe">
+<header>
+  <img src="logo_technikerschule.jpg" alt="Logo Technikerschule Bayreuth – Fahrzeugtechnik und Elektromobilität">
+  <div class="t"><small>EL · LG 1 · TFE 1</small><h1>Werkstattauftrag K27-EL-01: 12-V-Bordnetz des Spenderfahrzeugs</h1></div>
+</header>
+<main>
+<p><a href="https://bs1-et.github.io/TFE1/el.html">🏠 TFE 1 · Elektrotechnik</a> · <a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/">📘 Methoden</a></p>
+<div class="intro"><b>Ihr Auftrag:</b> Bei der Rotmaintal E-Umbau GmbH klären Sie drei Befunde am 12-V-Bordnetz des Versuchsfahrzeugs K-27 und erstellen ein Angebot für einen Zusatzlüfter. Arbeiten Sie die Register Woche für Woche ab. <b>Erst nach bestandenem Sicherheitstest</b> öffnen sich die Laborregister. Teamarbeit: <a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#teamarbeit">Methodenblatt</a>. Ihr Fortschritt wird nur in diesem Browser gespeichert.</div>
+<div class="ki"><b>Hinweis zu KI-Werkzeugen:</b> Geben Sie in KI-Werkzeugen keine personenbezogenen Daten ein (Namen, Fotos von Personen, Noten). Prüfen Sie jede KI-Antwort mit Infoblatt, Tabellenbuch oder Messung. Die Verantwortung für Ihr Ergebnis bleibt bei Ihnen.</div>
+<div class="board">
+<div class="st" id="w1"><div class="nr">1</div><div class="tag">Woche 1</div><h2>Auftrag und Sicherheit</h2><ul><li><a target="_blank" rel="noopener" href="pdf/010_EL_Leitsituation-Bordnetz-K27_27.pdf">Werkstattauftrag K27-EL-01</a></li><li><a target="_blank" rel="noopener" href="pdf/013_EL_Eingangsdiagnose_27.pdf">Eingangsdiagnose</a></li><li><a target="_blank" rel="noopener" href="pdf/020_EL_Infoblatt-Sicherheit_27.pdf">Infoblatt Sicherheit</a></li><li><a target="_blank" rel="noopener" href="pdf/021_EL_Sicherheitsunterweisung_27.pdf">Unterweisung mit Nachweis</a></li><li><a target="_blank" rel="noopener" href="pdf/090_EL_Hilfekarten_27.pdf">Hilfekarten H1–H7</a></li></ul><p><button onclick="starte('t1')">Test starten</button></p><span class="badge" id="b_t1">noch nicht bestanden</span></div>
+<div class="st locked" id="w2"><div class="nr">2</div><div class="tag">Woche 2</div><h2>Grundgrößen, Fehler im Lampenkreis</h2><ul><li><a target="_blank" rel="noopener" href="pdf/030_EL_Infoblatt-Grundgroessen-Messen_27.pdf">Infoblatt Grundgrößen und Messen</a></li><li><a target="_blank" rel="noopener" href="pdf/031_EL_Stationen-Lampenkreis_27.pdf">Stationen Fehlerboxen 1–5</a></li></ul><p><button onclick="starte('t2')">Test starten</button></p><span class="badge" id="b_t2">noch nicht bestanden</span></div>
+<div class="st locked" id="w3"><div class="nr">3–4</div><div class="tag">Woche 3–4</div><h2>Ohmsches Gesetz, Pumpenleitung</h2><ul><li><a target="_blank" rel="noopener" href="pdf/040_EL_Infoblatt-Ohm-Leiterwiderstand_27.pdf">Infoblatt Ohm, Leiterwiderstand, NTC/PTC</a></li><li><a target="_blank" rel="noopener" href="pdf/041_EL_Labor-UI-Kennlinien_27.pdf">Labor U-I-Kennlinien</a></li><li><a target="_blank" rel="noopener" href="pdf/042_EL_Pumpenleitung_27.pdf">Arbeitsblatt Pumpenleitung</a></li></ul><p><button onclick="starte('t3')">Test starten</button></p><span class="badge" id="b_t3">noch nicht bestanden</span></div>
+<div class="st locked" id="w5"><div class="nr">5</div><div class="tag">Woche 5</div><h2>Leistung und Energiebilanz</h2><ul><li><a target="_blank" rel="noopener" href="pdf/050_EL_Infoblatt-Leistung-Energie_27.pdf">Infoblatt Leistung und Energie</a></li><li><a target="_blank" rel="noopener" href="pdf/051_EL_Energiebilanz_27.pdf">Arbeitsblatt Energiebilanz</a></li></ul><p><button onclick="starte('t5')">Test starten</button></p><span class="badge" id="b_t5">noch nicht bestanden</span></div>
+<div class="st locked" id="w6"><div class="nr">6–7</div><div class="tag">Woche 6–7</div><h2>Schaltungen</h2><ul><li><a target="_blank" rel="noopener" href="pdf/060_EL_Infoblatt-Schaltungen_27.pdf">Infoblatt Reihe, Parallel, gemischt</a></li><li><a target="_blank" rel="noopener" href="pdf/061_EL_Labor-Reihe-Parallel_27.pdf">Labor Reihe und Parallel</a></li><li><a target="_blank" rel="noopener" href="pdf/062_EL_Uebungen-Schaltungen_27.pdf">Übungen</a></li></ul><p><button onclick="starte('t6')">Test starten</button></p><span class="badge" id="b_t6">noch nicht bestanden</span></div>
+<div class="st" id="w7"><div class="nr">7</div><div class="tag">Woche 7</div><h2>Diagnosebericht und Angebot</h2><ul><li><a target="_blank" rel="noopener" href="pdf/070_EL_Diagnosebericht-Angebot_27.pdf">Vorlage Diagnosebericht und Angebot</a></li><li><a target="_blank" rel="noopener" href="pdf/085_EL_Lernkarten_27.pdf">Lernkarten</a></li><li><a target="_blank" rel="noopener" href="pdf/091_EL_Punktmatrix_27.pdf">Punktmatrix</a></li></ul><p><a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#vortrag">Vortrag</a> · <a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#selbstreflexion">Selbstreflexion</a></p><label class="stempel"><input type="checkbox" id="c_w7" onchange="stempel('w7')"> Bericht und Angebot abgegeben</label></div>
+</div>
+<div id="quiz"></div>
+</main>
+<footer><span>EL · LG 1 · 12-V-Bordnetz K-27 · zu LS EL 1</span><span>index.html · Rotmaintal E-Umbau und alle Personen sind frei erfunden</span></footer>
+<script>
+const K="tfe1-el-01-bordnetz-k27_", TESTS={"t1": {"titel": "Sicherheitstest (ab 80 % – Voraussetzung für die Laborarbeit)", "fragen": [{"k": "IA1", "t": "Welche Sicherheitsregel kommt direkt nach dem Freischalten?", "o": ["Spannungsfreiheit feststellen", "Gegen Wiedereinschalten sichern", "Erden und kurzschließen", "Abdecken"], "r": [1], "e": "Reihenfolge: freischalten, sichern, feststellen, erden und kurzschließen, abdecken."}, {"k": "IA1", "t": "Ab welchem Körperstrom (50 Hz) ist Herzkammerflimmern möglich?", "o": ["0,5 mA", "5 mA", "etwa 30 mA", "2 A"], "r": [2], "e": "Ab etwa 30 mA bei längerer Einwirkung, deshalb RCD mit 30 mA."}, {"k": "IA1", "t": "Ab welcher Gleichspannung spricht man in der Fahrzeugtechnik von Hochvolt?", "o": ["über 12 V", "über 60 V", "über 120 V", "über 400 V"], "r": [1], "e": "Über 60 V DC oder über 30 V AC. Der K-27 bekommt 96 V DC."}, {"k": "IIC3", "t": "Warum legen Sie Ring und Uhr bei Arbeiten an der 12-V-Batterie ab?", "o": ["wegen Rost", "Kurzschlussstrom über das Metall: Verbrennung und Brand", "wegen des Magnetfelds", "ist nicht nötig"], "r": [1], "e": "Über den Ring können mehrere hundert Ampere fließen."}, {"k": "IB1", "t": "Wie wird ein Strommesser angeschlossen?", "o": ["parallel zum Verbraucher", "in Reihe zum Verbraucher", "direkt an die Batterie"], "r": [1], "e": "In Reihe. Parallel entsteht ein Kurzschluss."}, {"k": "IB1", "t": "Darf man Widerstände in einer eingeschalteten Schaltung mit dem Ohmmeter messen?", "o": ["ja", "nein, nur spannungsfrei"], "r": [1], "e": "Das Ohmmeter misst mit eigenem Strom. Fremdspannung verfälscht und kann das Gerät beschädigen."}, {"k": "IA3", "t": "Körperwiderstand 1500 Ω, Berührung mit 230 V. Körperstrom in mA? (ganze Zahl)", "num": 153, "tol": 1, "u": "mA", "e": "I = 230 V / 1500 Ω = 153 mA, lebensgefährlich."}], "gate": true}, "t2": {"titel": "Test Grundgrößen und Fehlersuche", "fragen": [{"k": "IA3", "t": "Eine Batterie liefert 4 A für 2,5 h. Welche Ladung in Ah?", "num": 10, "tol": 0.05, "u": "Ah", "e": "Q = I · t = 10 Ah."}, {"k": "IA3", "t": "Punkt A hat 12,4 V gegen Masse, Punkt B 0,3 V. Spannung zwischen A und B in V?", "num": 12.1, "tol": 0.05, "u": "V", "e": "U_AB = 12,4 V − 0,3 V = 12,1 V."}, {"k": "IA2", "t": "An einer Unterbrechung im Stromkreis misst man …", "o": ["0 V", "die volle Quellenspannung", "die halbe Quellenspannung"], "r": [1], "e": "Ohne Strom fällt an den anderen Teilen nichts ab."}, {"k": "IC2", "t": "Alle Leuchten sind dunkel. An beiden Anschlüssen messen Sie 12,6 V gegen den Batterie-Minuspol. Ursache?", "o": ["Sicherung defekt", "Schalter defekt", "Masseleitung unterbrochen", "Leuchte defekt"], "r": [2], "e": "Beide Anschlüsse liegen auf 12,6 V, also fehlt der Masseweg."}, {"k": "IB2", "t": "Warum findet ein Ohmmeter einen Übergangswiderstand von 0,4 Ω oft nicht?", "o": ["zu kleiner Messstrom, Anzeige fast 0 Ω", "es misst nur Spannung", "wegen der Batterie"], "r": [0], "e": "Aussagekräftiger ist der Spannungsfall unter Last."}], "gate": true}, "t3": {"titel": "Test Ohmsches Gesetz und Leiterwiderstand", "fragen": [{"k": "IA3", "t": "12 V liegen an 48 Ω. Strom in A?", "num": 0.25, "tol": 0.005, "u": "A", "e": "I = U / R = 0,25 A."}, {"k": "IA3", "t": "Plusleitung 6 m, Masseleitung 1 m, Kupfer 1,5 mm² (ρ = 0,0178). Widerstand in mΩ? (ganze Zahl)", "num": 83, "tol": 1, "u": "mΩ", "e": "R = 0,0178 · 7 / 1,5 = 83 mΩ."}, {"k": "IA3", "t": "Dieselbe Leitung führt 10 A. Spannungsfall in V? (2 Nachkommastellen)", "num": 0.83, "tol": 0.01, "u": "V", "e": "U = 10 A · 0,083 Ω = 0,83 V."}, {"k": "IA3", "t": "Kupfer mit 1,00 Ω bei 20 °C. Widerstand bei 70 °C in Ω (α = 0,0039 1/K, 2 Nachkommastellen)?", "num": 1.2, "tol": 0.01, "u": "Ω", "e": "R = 1 Ω · (1 + 0,0039 · 50) = 1,195 Ω, gerundet 1,20 Ω."}, {"k": "IA2", "t": "Was ist ein NTC?", "o": ["Kaltleiter", "Heißleiter: Der Widerstand sinkt bei Erwärmung", "spannungsabhängiger Widerstand", "Fotowiderstand"], "r": [1], "e": "NTC heißt negativer Temperaturkoeffizient."}, {"k": "IC3", "t": "Eine Pumpe im Serienfahrzeug meldet „Unterspannung“. Was folgt daraus?", "o": ["Die Pumpe ist defekt und wird ersetzt", "Die Ursache wird mit einer Spannungsfallmessung unter Last gesucht", "Das Steuergerät ist defekt"], "r": [1], "e": "Die Meldung nennt die Wirkung, nicht den Ort des Fehlers."}], "gate": true}, "t5": {"titel": "Test Leistung und Energie", "fragen": [{"k": "IA3", "t": "Verbraucher 12 V, 3,5 A. Leistung in W?", "num": 42, "tol": 0.1, "u": "W", "e": "P = U · I = 42 W."}, {"k": "IA3", "t": "Widerstand 6 Ω an 12 V. Leistung in W?", "num": 24, "tol": 0.1, "u": "W", "e": "P = U² / R = 24 W."}, {"k": "IA3", "t": "Ein Gebläse mit 80 W läuft 25 % von 2 h. Energie in Wh?", "num": 40, "tol": 0.5, "u": "Wh", "e": "W = 80 W · 0,5 h = 40 Wh."}, {"k": "IA3", "t": "Ruhestrom 50 mA, 7 Tage. Entnommene Ladung in Ah? (1 Nachkommastelle)", "num": 8.4, "tol": 0.1, "u": "Ah", "e": "Q = 0,05 A · 168 h = 8,4 Ah."}, {"k": "IA3", "t": "Ein Wandler nimmt 500 W auf und gibt 460 W ab. Wirkungsgrad in %?", "num": 92, "tol": 0.5, "u": "%", "e": "η = 460 / 500 = 0,92."}, {"k": "IC3", "t": "Was ersetzt im Elektrofahrzeug die Lichtmaschine?", "o": ["der Fahrmotor", "ein DC/DC-Wandler", "das Batterieschütz", "eine zweite 12-V-Batterie"], "r": [1], "e": "Er macht aus der Hochvolt-Spannung rund 14 V."}], "gate": true}, "t6": {"titel": "Test Schaltungen", "fragen": [{"k": "IA3", "t": "22 Ω und 33 Ω in Reihe. Gesamtwiderstand in Ω?", "num": 55, "tol": 0.1, "u": "Ω", "e": "R = 55 Ω."}, {"k": "IA3", "t": "22 Ω und 33 Ω parallel. Gesamtwiderstand in Ω? (1 Nachkommastelle)", "num": 13.2, "tol": 0.1, "u": "Ω", "e": "R = 22 · 33 / 55 = 13,2 Ω."}, {"k": "IA3", "t": "10 Ω in Reihe zu zwei parallelen 20-Ω-Widerständen an 12 V. Gesamtstrom in A?", "num": 0.6, "tol": 0.01, "u": "A", "e": "R = 10 Ω + 10 Ω = 20 Ω, I = 0,6 A."}, {"k": "IA2", "t": "Ein weiterer Verbraucher wird parallel zugeschaltet. Was passiert mit dem Batteriestrom?", "o": ["wird kleiner", "bleibt gleich", "wird größer"], "r": [2], "e": "Der Gesamtwiderstand sinkt, der Strom steigt."}, {"k": "IC3", "t": "Vier parallele Leuchten nehmen je 0,25 A auf. Sie messen 0,75 A. Ursache?", "o": ["Kurzschluss", "eine Leuchte ist unterbrochen", "Sicherung defekt", "Spannung zu hoch"], "r": [1], "e": "3 · 0,25 A = 0,75 A."}, {"k": "IC3", "t": "Warum liegt eine 5-kW-Heizung im Serienfahrzeug am Hochvoltnetz?", "o": ["weil 12 V gefährlicher sind", "weil der Strom dort viel kleiner ist", "weil sie sonst zu schnell heizt"], "r": [1], "e": "Gleiche Leistung, höhere Spannung, kleinerer Strom: dünnere Leitung, weniger Verlust."}], "gate": true}}, ST=[{"id": "w1", "lock": null, "test": "t1"}, {"id": "w2", "lock": "t1", "test": "t2"}, {"id": "w3", "lock": "t1", "test": "t3"}, {"id": "w5", "lock": "t1", "test": "t5"}, {"id": "w6", "lock": "t1", "test": "t6"}, {"id": "w7", "lock": null, "test": null}];
+function lies(k){try{return JSON.parse(localStorage.getItem(K+k))}catch(e){return null}}
+function schreib(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
+function stand(){
+  for(const id in TESTS){const r=lies(id);const b=document.getElementById('b_'+id);if(!b)continue;
+    if(r){b.textContent=(TESTS[id].gate?(r.p>=80?'bestanden':'nicht bestanden')+' – ':'bearbeitet – ')+r.p+' %';if(!TESTS[id].gate||r.p>=80)b.classList.add('ok');}}
+  for(const s of ST){const el=document.getElementById(s.id);if(!el)continue;
+    if(s.lock){const r=lies(s.lock);if(r&&r.p>=80)el.classList.remove('locked');else el.classList.add('locked');}
+    let fertig=false;if(s.test){const r=lies(s.test);fertig=r&&(r.p>=80||!TESTS[s.test].gate);}
+    const c=document.getElementById('c_'+s.id);if(c){c.checked=!!lies('c_'+s.id);if(c.checked)fertig=true;}
+    el.classList.toggle('done',!!fertig);}
+}
+function stempel(id){schreib('c_'+id,document.getElementById('c_'+id).checked);stand();}
+function starte(id){
+  const s=ST.find(x=>x.test===id);if(s){const el=document.getElementById(s.id);if(el&&el.classList.contains('locked'))return;}
+  const T=TESTS[id],q=document.getElementById('quiz');let h='<h2>'+T.titel+'</h2>';
+  T.fragen.forEach((f,i)=>{h+='<div class="frage"><b>'+(i+1)+'. '+f.t+'</b> <span class="koord">('+f.k+')</span><br>';
+    if(f.num!==undefined)h+='<input type="text" inputmode="decimal" autocomplete="off" placeholder="Zahl, z. B. 12,5" id="f'+i+'"> '+(f.u||'');
+    else f.o.forEach((o,j)=>h+='<label><input type="'+(f.multi?'checkbox':'radio')+'" name="f'+i+'" value="'+j+'"> '+o+'</label>');
+    h+='<div class="fb" id="fb'+i+'"></div></div>';});
+  h+='<p><button onclick="werte(\''+id+'\')">Auswerten</button> <button class="sek" onclick="document.getElementById(\'quiz\').style.display=\'none\'">Schließen</button></p><div id="erg"></div>';
+  q.innerHTML=h;q.style.display='block';q.scrollIntoView({behavior:'smooth'});
+}
+function werte(id){
+  const T=TESTS[id];let ok=0;const k={};
+  T.fragen.forEach((f,i)=>{let r;
+    if(f.num!==undefined){const v=parseFloat((document.getElementById('f'+i).value||'').replace(',','.'));r=!isNaN(v)&&Math.abs(v-f.num)<=f.tol;}
+    else{const sel=[...document.querySelectorAll('input[name=f'+i+']:checked')].map(x=>+x.value).sort().join();r=sel===f.r.slice().sort().join();}
+    if(r)ok++;k[f.k]=k[f.k]||[0,0];k[f.k][1]++;if(r)k[f.k][0]++;
+    const fb=document.getElementById('fb'+i);fb.className='fb '+(r?'r':'f');fb.textContent=(r?'Richtig. ':'Nicht richtig. ')+f.e;});
+  const p=Math.round(ok/T.fragen.length*100);const alt=lies(id);if(!alt||p>=alt.p)schreib(id,{p:p,t:Date.now()});
+  let h='<p><b>Ergebnis: '+ok+' von '+T.fragen.length+' ('+p+' %)'+(T.gate?(p>=80?' – bestanden.':' – noch nicht bestanden. Fehler nacharbeiten und erneut versuchen.'):'')+'</b></p>';
+  h+='<table class="ausw"><tr><th>Koordinate</th><th>richtig</th></tr>';for(const x in k)h+='<tr><td>'+x+'</td><td>'+k[x][0]+' / '+k[x][1]+'</td></tr>';h+='</table>';
+  document.getElementById('erg').innerHTML=h;stand();
+}
+
+
+
+stand();
+</script>
+</body>
+</html>
